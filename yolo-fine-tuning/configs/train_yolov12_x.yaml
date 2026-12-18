@@ -1,0 +1,46 @@
+# Training configuration: YOLOv12-X fine-tuning on the 7-class traffic dataset.
+# YOLOv12-X is a much larger model; batch size / workers are lowered relative
+# to train_small.yaml to keep memory usage reasonable — tune for your GPU(s).
+
+model_name: yolov12x_bmd45
+data: configs/traffic_dataset.yaml
+
+# --- Core schedule ---
+epochs: 1               # <-- set to 1 for sanity check, 100 for full training
+batch_size: 8
+img_size: 640
+workers: 8
+seed: 42
+deterministic: true
+
+# --- Optimizer ---
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+
+# --- Scheduler / warmup ---
+cos_lr: true
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# --- Regularization / early stopping ---
+patience: 20
+
+# --- Precision / hardware ---
+amp: true
+device: 0
+
+# --- Checkpointing ---
+save_period: -1
+resume: false
+
+# --- Output ---
+project: runs/train
+name: yolov12x_traffic
+exist_ok: false
+
+# --- Freeze (optional research knob) ---
+freeze: 0

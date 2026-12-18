@@ -1,0 +1,13 @@
+path: ../dataset
+train: train/images
+val: val/images
+test: test/images
+nc: 7
+names:
+  0: Car
+  1: Bus
+  2: HCV
+  3: LCV
+  4: Two-wheeler
+  5: Three-wheeler
+  6: Pedestrian

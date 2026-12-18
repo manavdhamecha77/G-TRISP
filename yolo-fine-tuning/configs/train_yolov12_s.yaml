@@ -1,0 +1,50 @@
+# Training configuration: YOLOv12-S fine-tuning on the 7-class traffic dataset.
+#
+# Change `epochs` to 1 for a quick local/Colab sanity check, then bump to 100
+# (or whatever your HPC budget allows) for the full run. Nothing else needs
+# to change.
+
+model_name: yolov12s_bmd45
+data: configs/traffic_dataset.yaml
+
+# --- Core schedule ---
+epochs: 1               # <-- set to 1 for sanity check, 100 for full training
+batch_size: 4
+img_size: 640
+workers: 0
+seed: 42
+deterministic: true
+
+# --- Optimizer ---
+optimizer: SGD           # one of: SGD, Adam, AdamW, RMSProp, auto
+lr0: 0.01                # initial learning rate
+lrf: 0.01                # final OneCycle learning rate fraction (lr0 * lrf)
+momentum: 0.937
+weight_decay: 0.0005
+
+# --- Scheduler / warmup ---
+cos_lr: true              # cosine LR scheduler (else linear)
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# --- Regularization / early stopping ---
+patience: 20              # epochs with no val improvement before early stop
+
+# --- Precision / hardware ---
+amp: true                 # automatic mixed precision
+device: 0                 # GPU index, list ("0,1"), or "cpu"
+
+# --- Checkpointing ---
+save_period: -1            # save checkpoint every N epochs (-1 = only best/last)
+resume: false               # set true (with --resume flag) to continue from last.pt
+
+# --- Output ---
+project: runs/train
+name: yolov12s_traffic
+exist_ok: false
+
+# --- Freeze (optional research knob) ---
+# Number of leading backbone layers to freeze during fine-tuning.
+# 0 disables freezing (train the whole network).
+freeze: 0
