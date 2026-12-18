@@ -1,0 +1,24 @@
+# Core
+python>=3.10
+ultralytics>=8.3.0        # YOLOv12 support; provides YOLO API, val/train/predict
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Data / config
+numpy>=1.26.0
+pyyaml>=6.0
+pandas>=2.2.0
+
+# Vision / plotting
+opencv-python>=4.9.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+Pillow>=10.2.0
+
+# Metrics / misc
+scikit-learn>=1.4.0
+tqdm>=4.66.0
+
+# Optional: experiment tracking (uncomment if desired)
+# tensorboard>=2.16.0
+# wandb>=0.16.0
